@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모란시장 짝 맞추기 · 성남 미니게임 랜드</title>
+<meta name="description" content="모란민속5일장 물건 카드를 두 장씩 뒤집어 짝을 찾는 기억력 게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🃏 모란시장 짝 맞추기 <small>모란민속5일장 물건 12종</small></h1>
+
+    <div class="hud">
+      <div class="hud__item" id="hudTimeItem">
+        <span class="hud__label">남은 시간</span>
+        <span class="hud__value num" id="hudTime">0:00</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">짝</span>
+        <span class="hud__value num" id="hudPairs">0/6</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">시도</span>
+        <span class="hud__value num" id="hudTries">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">연속</span>
+        <span class="hud__value num" id="hudStreak">0</span>
+      </div>
+    </div>
+
+    <div class="game-stage" id="stage">
+      <div class="board" id="board" role="group" aria-label="카드 보드"></div>
+
+      <div class="stage-nami" id="stageNami" aria-hidden="true"></div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>모란시장 짝 맞추기</h2>
+        <p>좌판에 엎어둔 물건 카드를 두 장씩 뒤집어 같은 짝을 찾으세요. 시작할 때 모든 카드를 잠깐 보여줍니다!</p>
+        <div class="diff-row" role="group" aria-label="난이도 선택" id="diffRow">
+          <button class="btn btn--ghost diff-btn is-active" type="button" data-diff="easy" aria-pressed="true">쉬움<small>4×3 · 90초</small></button>
+          <button class="btn btn--ghost diff-btn" type="button" data-diff="normal" aria-pressed="false">보통<small>4×4 · 110초</small></button>
+          <button class="btn btn--ghost diff-btn" type="button" data-diff="hard" aria-pressed="false">어려움<small>6×4 · 150초</small></button>
+        </div>
+        <button class="btn btn--primary btn--lg" id="startBtn" type="button">시작하기</button>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--ghost" id="restartBtn" type="button">난이도 다시 선택</button>
+    </div>
+
+    <p class="game-hint" id="hint">난이도를 고르고 [시작하기]를 누르세요.</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

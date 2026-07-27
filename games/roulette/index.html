@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성남 행운 룰렛 · 성남 미니게임 랜드</title>
+<meta name="description" content="성남시 8대 명소 룰렛을 돌려 행운 점수를 모으는 미니게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🎡 성남 행운 룰렛 <small>성남 8대 명소 추첨 · 3라운드</small></h1>
+
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">라운드</span>
+        <span class="hud__value num" id="hudRound">1/3</span>
+      </div>
+      <div class="hud__item hud__item--wide">
+        <span class="hud__label">누적 점수</span>
+        <span class="hud__value num" id="hudScore">0</span>
+      </div>
+      <div class="hud__item" id="hudTimeItem">
+        <span class="hud__label">조준 시간</span>
+        <span class="hud__value num" id="hudTime">10</span>
+      </div>
+    </div>
+
+    <div class="game-stage" id="stage">
+      <div class="wheel-wrap">
+        <div class="wheel-pointer" aria-hidden="true">
+          <svg viewBox="0 0 40 34" width="40" height="34" focusable="false">
+            <path d="M20 32 L3 4 Q20 12 37 4 Z" style="fill:var(--sn-gold);stroke:var(--sn-gold-dark)" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="wheel-rotor" id="wheelRotor"></div>
+        <div class="wheel-cap" id="wheelCap"></div>
+      </div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>성남 행운 룰렛</h2>
+        <p>파워 게이지가 좌우로 움직입니다. <b>[돌리기]</b>를 눌러 멈춘 파워가 높을수록 고득점 명소가 잘 나와요. 3라운드 합산 점수로 승부!</p>
+        <button class="btn btn--primary btn--lg" id="startBtn" type="button">게임 시작</button>
+      </div>
+    </div>
+
+    <div class="power" id="powerBox">
+      <div class="power__head">
+        <span class="power__label">파워 게이지</span>
+        <span class="power__val num" id="powerVal">0</span>
+      </div>
+      <div class="power__track" role="progressbar" aria-label="파워 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="powerTrack">
+        <i class="power__fill" id="powerFill"></i>
+        <i class="power__marker" id="powerMarker"></i>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--primary btn--lg btn--block" id="spinBtn" type="button" disabled>돌리기</button>
+    </div>
+
+    <p class="game-hint" id="hint">[게임 시작]을 눌러 첫 라운드를 시작하세요.</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

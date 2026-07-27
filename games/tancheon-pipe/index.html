@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>탄천 물길 잇기 · 성남 미니게임 랜드</title>
+<meta name="description" content="파이프를 회전시켜 탄천 발원지에서 한강 합류점까지 물길을 잇는 논리 퍼즐">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🌊 탄천 물길 잇기 <small>3구간 논리 퍼즐</small></h1>
+
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">시간</span>
+        <span class="hud__value num" id="hudTime">1:10</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">회전</span>
+        <span class="hud__value num" id="hudMoves">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">최소</span>
+        <span class="hud__value num" id="hudMin">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">힌트</span>
+        <span class="hud__value num" id="hudHint">2</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">점수</span>
+        <span class="hud__value num" id="hudScore">0</span>
+      </div>
+    </div>
+
+    <div class="game-stage" id="stage">
+      <div class="pipe-wrap">
+        <div class="pipe-top">
+          <span class="pipe-guide" id="guideMascot"></span>
+          <b class="pipe-stage-name" id="stageName">수정구 상류</b>
+          <span class="stage-dots" id="stageDots" role="img" aria-label="스테이지 1 / 3"></span>
+        </div>
+        <div class="pipe-board" id="board" role="group" aria-label="물길 퍼즐 보드"></div>
+      </div>
+
+      <div class="wave-overlay" id="waveOverlay" aria-hidden="true">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+          <path class="wave wave--back" d="M0 60 Q50 30 100 60 T200 60 T300 60 T400 60 V120 H0 Z"/>
+          <path class="wave wave--front" d="M0 76 Q50 50 100 76 T200 76 T300 76 T400 76 V120 H0 Z"/>
+        </svg>
+      </div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>탄천에 물을 흘려보내요</h2>
+        <p>파이프를 탭하면 시계방향으로 90° 돌아갑니다.
+           발원지에서 합류점까지 <b>끊김 없이</b> 이으면 구간 개통!</p>
+        <button class="btn btn--primary btn--lg" id="btnStart" type="button">시작하기</button>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--secondary btn--sm" id="btnHint" type="button">💡 힌트 <span id="hintCount">2</span></button>
+      <button class="btn btn--ghost btn--sm" id="btnRetry" type="button">구간 재시작</button>
+    </div>
+
+    <p class="game-hint" id="hint" aria-live="polite">탭 = 시계방향 · 우클릭 = 반시계방향 · 방향키 이동 + Enter로 회전</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

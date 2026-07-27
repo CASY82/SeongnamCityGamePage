@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성남 미니게임 랜드 — 성나미와 함께 즐기는 성남시 미니게임</title>
+<meta name="description" content="판교부터 남한산성까지, 성남시를 즐기며 배우는 5가지 HTML5 미니게임. 설치 없이 브라우저에서 바로 플레이하고 뱃지를 모아보세요.">
+<meta name="theme-color" content="#F6AB00">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/components.css">
+<link rel="stylesheet" href="./css/hub.css">
+</head>
+<body>
+
+<!-- ① 스킵 링크 -->
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ② 헤더 (SNM.ui.mountHeader 가 이 자리를 치환) -->
+<div id="appHeader"></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ③ 히어로 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero__inner">
+      <div class="hero__visual">
+        <div class="hero__stars" id="heroStars" aria-hidden="true"></div>
+        <div class="hero__nami" id="heroNami"></div>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__eyebrow"><span class="chip chip--gold">성남시 홍보 미니게임</span></p>
+        <h1 id="heroTitle">성나미와 함께!<br>성남 미니게임 랜드</h1>
+        <p class="hero__desc">판교부터 남한산성까지, 성남시를 즐기며 배우는 5가지 미니게임</p>
+        <p class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#games">지금 플레이 ↓</a>
+        </p>
+      </div>
+    </div>
+    <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 64 C 160 104 320 104 480 78 C 640 52 800 4 960 12 C 1120 20 1280 74 1440 92 L1440 120 L0 120 Z" fill="#E3F0FB"/>
+      <path d="M0 86 C 180 116 340 108 520 92 C 700 76 860 46 1040 52 C 1200 58 1320 84 1440 104 L1440 120 L0 120 Z" fill="#F8F9FB"/>
+    </svg>
+  </section>
+
+  <!-- ④ 통계 바 -->
+  <section class="stats" aria-label="내 기록 요약">
+    <div class="container">
+      <ul class="stats__grid" id="statsGrid"></ul>
+    </div>
+  </section>
+
+  <!-- ⑤ 게임 카드 그리드 -->
+  <section class="section" id="games" aria-labelledby="gamesTitle">
+    <div class="container">
+      <header class="section__head">
+        <h2 id="gamesTitle">미니게임 5종</h2>
+        <p class="section__sub">카드를 선택하면 바로 시작합니다. 기록은 이 브라우저에만 저장돼요.</p>
+      </header>
+      <ul class="game-grid" id="gameGrid"></ul>
+    </div>
+  </section>
+
+  <!-- ⑥ 뱃지 -->
+  <section class="section section--alt" id="badges" aria-labelledby="badgesTitle">
+    <div class="container">
+      <header class="section__head">
+        <h2 id="badgesTitle">뱃지 컬렉션</h2>
+        <p class="section__sub">뱃지를 선택하면 획득 조건을 볼 수 있어요.</p>
+      </header>
+      <ul class="badge-grid" id="badgeGrid"></ul>
+    </div>
+  </section>
+
+  <!-- ⑦ 성남 소개 스트립 -->
+  <section class="section" id="spots" aria-labelledby="spotsTitle">
+    <div class="container">
+      <header class="section__head">
+        <h2 id="spotsTitle">게임 속 성남 이야기</h2>
+        <p class="section__sub">미니게임의 무대가 된 성남시의 네 가지 얼굴</p>
+      </header>
+      <ul class="spot-strip" id="spotStrip"></ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ⑧ 푸터 -->
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <img class="site-footer__ci" src="./assets/seongnam-ci.svg" alt="성남시 CI" width="36" height="33">
+    <p class="site-footer__note">본 사이트는 성남시 홍보용 비영리 웹 콘텐츠입니다.</p>
+    <p class="site-footer__actions">
+      <button class="btn btn--ghost btn--sm" id="resetBtn" type="button">기록 초기화</button>
+    </p>
+    <p class="site-footer__copy">© 2026 Seongnam City</p>
+  </div>
+</footer>
+
+<script src="./js/core/util.js"></script>
+<script src="./js/core/storage.js"></script>
+<script src="./js/core/audio.js"></script>
+<script src="./js/core/mascot.js"></script>
+<script src="./js/core/ui.js"></script>
+<script src="./js/core/badge.js"></script>
+<script src="./js/hub.js"></script>
+</body>
+</html>

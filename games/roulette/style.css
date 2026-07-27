@@ -1,0 +1,125 @@
+/* ============================================================
+   roulette — 성남 행운 룰렛
+   core CSS(tokens/base/components/game-shell) 이후에 로드됨
+   ============================================================ */
+
+.game-shell__body{ --stage-max: 420px; }
+
+/* ── 스테이지 ── */
+#stage{
+  background:
+    radial-gradient(120% 90% at 50% 0%, #FFF6DF 0%, var(--sn-white) 62%, var(--sn-gray-50) 100%);
+}
+
+/* ── 룰렛 래퍼 ── */
+.wheel-wrap{
+  position:relative;
+  width:100%;
+  max-width:320px;
+  aspect-ratio:1 / 1;
+  margin-inline:auto;
+  display:grid;
+  place-items:center;
+}
+
+/* 상단 고정 포인터 (12시) */
+.wheel-pointer{
+  position:absolute;
+  top:-6px; left:50%;
+  transform:translateX(-50%);
+  z-index:calc(var(--z-hud) + 2);
+  filter:drop-shadow(0 3px 5px rgba(0,65,122,.35));
+  pointer-events:none;
+  line-height:0;
+}
+
+/* 회전 대상 */
+.wheel-rotor{
+  width:100%; height:100%;
+  will-change:transform;
+  filter:drop-shadow(var(--sh-2));
+}
+.wheel-rotor svg{ width:100%; height:100%; display:block; }
+
+/* 중앙 캡 (성나미) */
+.wheel-cap{
+  position:absolute;
+  width:29%; height:29%;
+  border-radius:var(--r-pill);
+  background:var(--sn-white);
+  border:3px solid var(--sn-gold);
+  box-shadow:var(--sh-gold), var(--sh-inset);
+  display:grid; place-items:center;
+  overflow:hidden;
+  z-index:calc(var(--z-hud) + 1);
+  pointer-events:none;
+}
+.wheel-cap svg{ width:88%; height:88%; }
+
+/* 감속 중 살짝 흔들리는 캡 */
+.wheel-cap.is-spinning{ animation:cap-wobble .5s var(--ease-out) infinite alternate; }
+@keyframes cap-wobble{
+  from{ transform:rotate(-4deg); }
+  to  { transform:rotate(4deg); }
+}
+
+/* ── 파워 게이지 ── */
+.power{
+  display:flex; flex-direction:column; gap:var(--sp-2);
+  padding:var(--sp-3) var(--sp-4);
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-1);
+}
+.power__head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--fs-xs); font-weight:700; color:var(--c-text-sub);
+}
+.power__val{
+  font-size:var(--fs-lg); font-weight:800; color:var(--sn-gold-dark);
+}
+.power__track{
+  position:relative;
+  height:18px;
+  border-radius:var(--r-pill);
+  background:var(--sn-gray-100);
+  border:1px solid var(--c-border);
+  overflow:visible;
+}
+.power__fill{
+  position:absolute; inset:1px auto 1px 1px;
+  width:0%;
+  border-radius:var(--r-pill);
+  background:linear-gradient(90deg, var(--sn-blue-light) 0%, var(--sn-gold) 62%, var(--sn-red) 100%);
+}
+.power__marker{
+  position:absolute;
+  top:50%; left:0%;
+  width:16px; height:16px;
+  margin:-8px 0 0 -8px;
+  border-radius:var(--r-xs);
+  background:var(--sn-white);
+  border:3px solid var(--sn-gold-dark);
+  box-shadow:var(--sh-1);
+  transform:rotate(45deg);
+}
+.power.is-locked .power__marker{ border-color:var(--sn-red); }
+.power.is-locked .power__val{ color:var(--sn-red); }
+
+/* ── 결과 명소 칩 목록 (힌트 영역) ── */
+.hint-places{
+  display:flex; gap:var(--sp-1); justify-content:center; flex-wrap:wrap;
+}
+
+/* ── 반응형 ── */
+@media (max-width:479px){
+  .wheel-wrap{ max-width:270px; }
+  .power{ padding:var(--sp-2) var(--sp-3); }
+}
+@media (min-width:768px){
+  .wheel-wrap{ max-width:340px; }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .wheel-wrap{ max-width:190px; }
+}

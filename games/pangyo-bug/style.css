@@ -1,0 +1,128 @@
+/* ============================================================
+   판교 버그 잡기 — 게임 전용 스타일
+   ============================================================ */
+.game-shell__body{ --stage-max: 480px; }
+
+/* ── 타임바 + 레벨 칩 ── */
+.bug-meter{ display:flex; align-items:center; gap:var(--sp-3); }
+.bug-meter .progress{ flex:1; }
+.bug-meter .chip{ flex:0 0 auto; }
+
+/* ── 스테이지 ── */
+#stage{ padding:var(--sp-4); }
+.bug-field{ position:relative; z-index:1; width:100%; display:flex; justify-content:center; }
+
+.skyline{
+  position:absolute; left:0; right:0; bottom:0;
+  width:100%; height:90px; z-index:0; pointer-events:none;
+}
+
+/* 콤보 엣지 글로우 */
+.edge-glow{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  border-radius:inherit; opacity:0;
+  box-shadow:inset 0 0 0 4px var(--sn-gold), inset 0 0 34px rgba(246,171,0,.55);
+  transition:opacity var(--dur-base) var(--ease-out);
+}
+.edge-glow.is-on{ opacity:1; }
+
+/* ── 3×3 창문 그리드 ── */
+.bug-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;
+  width:100%; max-width:360px;
+}
+
+.win-cell{
+  position:relative;
+  aspect-ratio:1 / 1;
+  min-width:44px; min-height:44px;
+  padding:0; border:0;
+  border-radius:var(--r-sm);
+  cursor:pointer;
+  background:linear-gradient(155deg, #DCEBFA 0%, #B9D7F2 48%, #9CC4E8 100%);
+  box-shadow:inset 0 0 0 3px var(--sn-gray-300), var(--sh-1);
+  overflow:hidden;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform var(--dur-fast) var(--ease-out),
+             box-shadow var(--dur-fast) var(--ease-out);
+}
+.win-cell:focus-visible{ outline:3px solid var(--sn-blue); outline-offset:3px; }
+.win-cell:active{ transform:scale(.96); }
+.win-cell[disabled]{ cursor:default; }
+
+/* 창틀 십자 */
+.win-cell::before,
+.win-cell::after{
+  content:''; position:absolute; background:rgba(255,255,255,.72); pointer-events:none;
+}
+.win-cell::before{ left:0; right:0; top:calc(50% - 2px); height:4px; }
+.win-cell::after{ top:0; bottom:0; left:calc(50% - 2px); width:4px; }
+
+/* 유리 하이라이트 */
+.win-cell__glass{
+  position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(120deg, rgba(255,255,255,.62) 0 26%, rgba(255,255,255,0) 46%);
+}
+
+/* 등장 대상 */
+.win-cell__target{
+  position:absolute; inset:12%;
+  display:grid; place-items:center;
+  pointer-events:none;
+}
+.win-cell__target svg{ width:100%; height:100%; display:block; }
+.win-cell__target:empty{ display:none; }
+
+.win-cell.is-bug   { box-shadow:inset 0 0 0 3px var(--sn-blue-light), var(--sh-1); }
+.win-cell.is-gold  { box-shadow:inset 0 0 0 3px var(--sn-gold), var(--sh-gold); }
+.win-cell.is-nami  { box-shadow:inset 0 0 0 3px var(--sn-red-light), var(--sh-1); }
+
+/* 등장 팝 애니메이션 */
+.win-cell.is-bug .win-cell__target,
+.win-cell.is-gold .win-cell__target,
+.win-cell.is-nami .win-cell__target{
+  animation:bug-pop 180ms var(--ease-pop);
+}
+@keyframes bug-pop{
+  from{ transform:scale(.4) translateY(24%); opacity:0; }
+  to  { transform:scale(1) translateY(0); opacity:1; }
+}
+
+/* 골든 버그 반짝임 */
+.win-cell.is-gold::before,
+.win-cell.is-gold::after{ background:rgba(255,246,223,.85); }
+
+/* 오타격 셰이크 */
+.win-cell.is-wrong{ animation:cell-shake 260ms var(--ease-out); }
+@keyframes cell-shake{
+  0%,100%{ transform:translateX(0); }
+  20%{ transform:translateX(-6px); } 45%{ transform:translateX(5px); }
+  70%{ transform:translateX(-3px); }
+}
+
+/* 타격 스플래시 */
+.splash{
+  position:absolute; inset:0; pointer-events:none;
+  display:grid; place-items:center;
+  animation:splash-out 380ms var(--ease-out) forwards;
+}
+.splash svg{ width:86%; height:86%; }
+@keyframes splash-out{
+  from{ opacity:1; transform:scale(.5); }
+  to  { opacity:0; transform:scale(1.25); }
+}
+
+/* 실수 카운터 */
+.lives span{ font-size:15px; }
+
+@media (max-width:480px){
+  .bug-grid{ gap:8px; max-width:320px; }
+  .skyline{ height:70px; }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .bug-grid{ max-width:240px; gap:6px; }
+  .skyline{ display:none; }
+}

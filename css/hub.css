@@ -1,0 +1,277 @@
+/* ============================================================
+   hub.css — 메인 허브 페이지 전용 스타일
+   (tokens.css → base.css → components.css 다음에 로드)
+   브레이크포인트: 480 / 768 / 1024 / 1280 만 사용
+   ============================================================ */
+
+html{ scroll-behavior:smooth; }
+#main{ outline:none; }
+#games, #badges, #spots{ scroll-margin-top:76px; }
+
+/* ─────────── 공통 섹션 ─────────── */
+.section{ padding-block:var(--sp-7); }
+.section--alt{ background:var(--sn-gray-100); }
+.section__head{ margin-bottom:var(--sp-5); text-align:center; }
+.section__sub{
+  margin-top:var(--sp-2);
+  color:var(--c-text-sub); font-size:var(--fs-sm);
+}
+@media (min-width:768px){
+  .section{ padding-block:var(--sp-8); }
+}
+
+/* ─────────── ③ 히어로 ─────────── */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:var(--g-hero);
+  padding-top:var(--sp-6);
+  padding-bottom:var(--sp-8);
+}
+.hero__inner{
+  display:flex; flex-direction:column; align-items:center;
+  gap:var(--sp-4); text-align:center;
+}
+.hero__visual{
+  position:relative;
+  width:240px; max-width:100%;
+  display:grid; place-items:center;
+  flex:none;
+}
+.hero__nami{ position:relative; z-index:1; }
+.hero__nami svg{ width:100%; height:auto; filter:drop-shadow(0 14px 26px rgba(0,65,122,.18)); }
+
+/* 별 파티클 5개 */
+.hero__stars{ position:absolute; inset:-10% -14%; pointer-events:none; z-index:0; }
+.hero__star{
+  position:absolute; width:22px; height:22px;
+  opacity:.85;
+  animation:hero-star 4.2s var(--ease-out) infinite alternate;
+}
+.hero__star:nth-child(1){ left:2%;   top:16%; width:26px; height:26px; animation-delay:0s; }
+.hero__star:nth-child(2){ left:82%;  top:6%;  width:18px; height:18px; animation-delay:.5s; }
+.hero__star:nth-child(3){ left:90%;  top:52%; width:24px; height:24px; animation-delay:1.1s; }
+.hero__star:nth-child(4){ left:10%;  top:70%; width:16px; height:16px; animation-delay:1.7s; }
+.hero__star:nth-child(5){ left:56%;  top:-2%; width:20px; height:20px; animation-delay:2.3s; }
+@keyframes hero-star{
+  from{ transform:translateY(0) rotate(-12deg) scale(.9); opacity:.45; }
+  to  { transform:translateY(-16px) rotate(14deg) scale(1.1); opacity:1; }
+}
+
+.hero__copy{ max-width:520px; }
+.hero__eyebrow{ margin-bottom:var(--sp-3); }
+.hero__desc{
+  margin-top:var(--sp-3);
+  color:var(--c-text-sub); font-size:var(--fs-md);
+}
+.hero__cta{ margin-top:var(--sp-5); }
+.hero__wave{
+  position:absolute; left:0; right:0; bottom:-1px;
+  width:100%; height:70px; z-index:-1;
+}
+
+@media (min-width:768px){
+  .hero{ padding-top:var(--sp-7); }
+  .hero__inner{
+    flex-direction:row; align-items:center; justify-content:center;
+    gap:var(--sp-7); text-align:left;
+  }
+  .hero__copy{ max-width:560px; }
+  .hero__wave{ height:110px; }
+}
+@media (min-width:1024px){
+  .hero__inner{ gap:var(--sp-8); }
+}
+
+/* ─────────── ④ 통계 바 ─────────── */
+.stats{ margin-top:calc(var(--sp-6) * -1); position:relative; z-index:2; }
+.stats__grid{
+  display:grid; gap:var(--sp-3);
+  grid-template-columns:repeat(3, 1fr);
+}
+.stat{
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-2);
+  padding:var(--sp-3) var(--sp-2);
+  text-align:center;
+}
+.stat__label{
+  display:block; font-size:var(--fs-xs); font-weight:700;
+  color:var(--c-text-sub); line-height:1.3;
+}
+.stat__value{
+  display:block; margin-top:2px;
+  font-size:var(--fs-xl); font-weight:800; line-height:1.2;
+  color:var(--sn-blue);
+}
+.stat__unit{ font-size:var(--fs-sm); color:var(--c-text-sub); font-weight:700; margin-left:2px; }
+@media (min-width:768px){
+  .stat{ padding:var(--sp-4); }
+  .stat__label{ font-size:var(--fs-sm); }
+  .stat__value{ font-size:var(--fs-2xl); }
+}
+
+/* ─────────── ⑤ 게임 카드 ─────────── */
+.game-grid{
+  display:grid; gap:20px;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+}
+.game-grid__cell{ display:flex; }
+.game-card{
+  position:relative; display:flex; flex-direction:column; width:100%;
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-1);
+  overflow:hidden;
+  color:var(--c-text); text-decoration:none;
+  transition:transform var(--dur-base) var(--ease-out),
+             box-shadow var(--dur-base) var(--ease-out),
+             border-color var(--dur-base) var(--ease-out);
+}
+.game-card:hover,
+.game-card:focus-visible{
+  transform:translateY(-6px);
+  box-shadow:var(--sh-3);
+  border-color:var(--sn-gold);
+  text-decoration:none;
+}
+.game-card:active{ transform:translateY(-2px); }
+
+.game-card__thumb{
+  position:relative; overflow:hidden;
+  aspect-ratio:16 / 10;
+  background:var(--sn-gray-100);
+}
+@supports not (aspect-ratio:16/10){
+  .game-card__thumb{ height:0; padding-bottom:62.5%; }
+}
+.game-card__thumb svg{
+  position:absolute; inset:0; width:100%; height:100%;
+  transition:transform var(--dur-slow) var(--ease-out);
+}
+.game-card:hover .game-card__thumb svg,
+.game-card:focus-visible .game-card__thumb svg{ transform:scale(1.06); }
+
+.game-card__new{
+  position:absolute; top:10px; right:10px; z-index:1;
+  padding:3px 10px; border-radius:var(--r-pill);
+  background:var(--g-gold); color:var(--c-on-gold);
+  font-size:var(--fs-xs); font-weight:800; letter-spacing:.04em;
+  box-shadow:var(--sh-gold);
+}
+
+.game-card__body{
+  display:flex; flex-direction:column; gap:var(--sp-2);
+  padding:var(--sp-4); flex:1;
+}
+.game-card__title{
+  display:flex; align-items:center; gap:var(--sp-2);
+  font-size:var(--fs-lg); font-weight:800; line-height:var(--lh-tight);
+}
+.game-card__icon{ font-size:22px; line-height:1; }
+.game-card__meta{ display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; }
+.game-card__stars{ font-size:var(--fs-sm); color:var(--sn-gold-dark); letter-spacing:.06em; }
+.game-card__desc{
+  font-size:var(--fs-sm); color:var(--c-text-sub);
+  flex:1;
+}
+.game-card__record{
+  display:flex; align-items:center; gap:var(--sp-2);
+  padding-top:var(--sp-2); border-top:1px dashed var(--c-border);
+  font-size:var(--fs-sm); color:var(--c-text-sub);
+}
+.game-card__record b{ color:var(--c-text); font-weight:800; }
+.game-card__cta{ margin-top:var(--sp-1); }
+.game-card__cta .btn{ pointer-events:none; width:100%; }
+
+/* ─────────── ⑥ 뱃지 ─────────── */
+.badge-grid{
+  display:grid; gap:var(--sp-3);
+  grid-template-columns:repeat(2, 1fr);
+}
+@media (min-width:480px){ .badge-grid{ grid-template-columns:repeat(4, 1fr); } }
+@media (min-width:1024px){ .badge-grid{ grid-template-columns:repeat(8, 1fr); } }
+
+.badge-cell{ position:relative; }
+.badge-cell__btn{
+  display:flex; flex-direction:column; align-items:center; gap:var(--sp-1);
+  width:100%; min-height:44px; padding:var(--sp-3) var(--sp-2);
+  background:var(--c-surface);
+  border:1px solid var(--c-border); border-radius:var(--r-md);
+  text-align:center;
+  transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.badge-cell__btn:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); }
+.badge-cell__medal{
+  display:grid; place-items:center;
+  width:56px; height:56px; border-radius:50%;
+  background:var(--g-gold); box-shadow:var(--sh-gold), var(--sh-inset);
+  font-size:26px; line-height:1;
+}
+.badge-cell__name{
+  font-size:var(--fs-xs); font-weight:700; color:var(--c-text); line-height:1.3;
+}
+.badge-cell.is-locked .badge-cell__medal,
+.badge-cell.is-locked .badge-cell__name{ filter:grayscale(1); opacity:.35; }
+.badge-cell.is-locked .badge-cell__medal{ box-shadow:none; }
+
+.badge-cell__tip{
+  position:absolute; left:50%; bottom:calc(100% + 6px);
+  transform:translateX(-50%) translateY(6px);
+  width:max-content; max-width:180px;
+  padding:8px 12px; border-radius:var(--r-sm);
+  background:var(--sn-gray-900); color:var(--sn-white);
+  font-size:var(--fs-xs); font-weight:600; line-height:1.4;
+  box-shadow:var(--sh-2);
+  opacity:0; visibility:hidden; pointer-events:none; z-index:var(--z-hud);
+  transition:opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
+             visibility var(--dur-fast) linear;
+}
+.badge-cell__tip::after{
+  content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  border:6px solid transparent; border-top-color:var(--sn-gray-900);
+}
+.badge-cell.is-open .badge-cell__tip,
+.badge-cell__btn:hover + .badge-cell__tip,
+.badge-cell__btn:focus-visible + .badge-cell__tip{
+  opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);
+}
+
+/* ─────────── ⑦ 성남 소개 스트립 ─────────── */
+.spot-strip{
+  display:grid; gap:var(--sp-3);
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+}
+@media (min-width:1024px){
+  .spot-strip{ grid-template-columns:repeat(4, 1fr); }
+}
+.spot{
+  display:flex; align-items:flex-start; gap:var(--sp-3);
+  padding:var(--sp-4);
+  background:var(--c-surface); border:1px solid var(--c-border);
+  border-radius:var(--r-md); box-shadow:var(--sh-1);
+}
+.spot__icon{
+  flex:none; display:grid; place-items:center;
+  width:44px; height:44px; border-radius:var(--r-sm);
+  background:#FFF3D6; font-size:22px; line-height:1;
+}
+.spot__name{ display:block; font-size:var(--fs-md); font-weight:800; line-height:var(--lh-tight); }
+.spot__desc{ display:block; margin-top:4px; font-size:var(--fs-sm); color:var(--c-text-sub); }
+
+/* ─────────── ⑧ 푸터 ─────────── */
+.site-footer{
+  border-top:1px solid var(--c-border);
+  background:var(--c-surface);
+  padding-block:var(--sp-6);
+  padding-bottom:calc(var(--sp-6) + env(safe-area-inset-bottom));
+}
+.site-footer__inner{
+  display:flex; flex-direction:column; align-items:center; gap:var(--sp-3);
+  text-align:center;
+}
+.site-footer__ci{ height:32px; width:auto; }
+.site-footer__note{ font-size:var(--fs-sm); color:var(--c-text-sub); }
+.site-footer__copy{ font-size:var(--fs-xs); color:var(--sn-gray-400); }

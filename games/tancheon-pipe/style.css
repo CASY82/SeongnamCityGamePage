@@ -1,0 +1,140 @@
+/* ============================================================
+   탄천 물길 잇기 — 게임 전용 스타일
+   ============================================================ */
+.game-shell__body{ --stage-max: 620px; }
+
+#stage{ padding:var(--sp-3); }
+
+.pipe-wrap{
+  position:relative; z-index:1;
+  width:100%;
+  display:flex; flex-direction:column; align-items:center; gap:var(--sp-2);
+}
+
+/* ── 구간 표시줄 ── */
+.pipe-top{
+  display:flex; align-items:center; gap:var(--sp-2);
+  width:100%; justify-content:center;
+}
+.pipe-guide{ display:block; width:40px; flex:0 0 auto; }
+.pipe-guide svg{ width:100%; height:auto; display:block; }
+.pipe-stage-name{ font-size:var(--fs-md); font-weight:800; }
+
+.stage-dots{ display:flex; gap:6px; align-items:center; }
+.stage-dots i{
+  width:10px; height:10px; border-radius:var(--r-pill);
+  background:var(--sn-gray-300); display:block;
+  transition:background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-pop);
+}
+.stage-dots i.is-active{ background:var(--sn-gold); transform:scale(1.3); }
+.stage-dots i.is-done{ background:var(--sn-blue); }
+
+/* ── 보드 ── */
+.pipe-board{
+  display:grid;
+  grid-template-columns:repeat(var(--cols, 5), 1fr);
+  grid-template-rows:repeat(var(--rows, 5), 1fr);
+  gap:3px;
+  width:100%;
+  max-width:calc(56vh * var(--cols, 5) / var(--rows, 5));
+  aspect-ratio:var(--cols, 5) / var(--rows, 5);
+  padding:6px;
+  background:linear-gradient(180deg, #EAF3FB 0%, #F4F8FC 100%);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+}
+
+.pipe-tile{
+  position:relative;
+  padding:0; border:0; background:transparent;
+  border-radius:var(--r-xs);
+  cursor:pointer;
+  min-width:0; min-height:0;
+  overflow:visible;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.pipe-tile:focus-visible{ outline:3px solid var(--sn-gold); outline-offset:2px; z-index:3; }
+.pipe-tile[data-fixed="1"]{ cursor:default; }
+
+.tile-pipe{
+  position:absolute; inset:0;
+  transition:transform .22s var(--ease-out);
+  transform-origin:50% 50%;
+}
+.tile-pipe svg{ width:100%; height:100%; display:block; overflow:visible; }
+
+/* 파이프 2겹: 케이싱(굵기) + 코어(물줄기) */
+.pipe-casing{
+  fill:none; stroke:var(--sn-gray-400); stroke-width:22;
+  stroke-linecap:round; stroke-linejoin:round;
+  transition:stroke var(--dur-base) var(--ease-out), stroke-width var(--dur-base) var(--ease-out);
+}
+.pipe-core{
+  fill:none; stroke:var(--sn-gray-200); stroke-width:8;
+  stroke-linecap:round; stroke-linejoin:round;
+  transition:stroke var(--dur-base) var(--ease-out), stroke-width var(--dur-base) var(--ease-out);
+}
+
+/* ★ 물이 흐르는 타일: 색(파랑) + 굵기(22→32) 동시 변화 — 색만으로 구분하지 않음 */
+.pipe-tile.is-flowing .pipe-casing{ stroke:var(--sn-blue); stroke-width:32; }
+.pipe-tile.is-flowing .pipe-core{
+  stroke:#A8DBFF; stroke-width:13;
+  stroke-dasharray:16 12;
+  animation:pipe-flow .85s linear infinite;
+}
+@keyframes pipe-flow{ to{ stroke-dashoffset:-28; } }
+
+/* 정지 상태에도 흐름 여부를 형태로 알 수 있게 하는 물방울 마커 */
+.flow-mark{ opacity:0; transition:opacity var(--dur-base) var(--ease-out); }
+.pipe-tile.is-flowing .flow-mark{ opacity:1; }
+
+/* 고정 타일(발원지/합류점) 아이콘 — 회전하지 않음 */
+.tile-icon{
+  position:absolute; inset:0; display:grid; place-items:center;
+  pointer-events:none;
+}
+.tile-icon svg{ width:56%; height:56%; display:block; }
+.tile-icon:empty{ display:none; }
+
+/* 발원지/합류점은 배경 틴트로 구분 (파이프 색은 흐름 상태를 그대로 보여줘야 함) */
+.pipe-tile[data-fixed="1"]{
+  background:rgba(0,91,172,.08);
+  box-shadow:inset 0 0 0 2px rgba(0,91,172,.22);
+}
+
+/* 힌트 플래시 */
+.pipe-tile.is-hinted::after{
+  content:''; position:absolute; inset:-2px;
+  border-radius:var(--r-sm);
+  box-shadow:0 0 0 3px var(--sn-gold), var(--sh-gold);
+  animation:hint-flash 900ms var(--ease-out) forwards;
+  pointer-events:none;
+}
+@keyframes hint-flash{ from{ opacity:1; } to{ opacity:0; } }
+
+/* ── 클리어 물결 오버레이 ── */
+.wave-overlay{
+  position:absolute; left:0; right:0; bottom:0; height:100%;
+  z-index:4; pointer-events:none; opacity:0;
+  display:flex; align-items:flex-end;
+}
+.wave-overlay svg{ width:100%; height:60%; display:block; }
+.wave-overlay .wave--back { fill:var(--sn-blue-light); opacity:.35; }
+.wave-overlay .wave--front{ fill:var(--sn-blue);       opacity:.28; }
+.wave-overlay.is-on{ animation:wave-rise 1.5s var(--ease-out) forwards; }
+@keyframes wave-rise{
+  0%  { opacity:0; transform:translateY(45%); }
+  35% { opacity:1; transform:translateY(0); }
+  100%{ opacity:0; transform:translateY(-12%); }
+}
+
+@media (max-width:480px){
+  .pipe-board{ gap:2px; padding:4px; max-width:calc(48vh * var(--cols, 5) / var(--rows, 5)); }
+  .pipe-guide{ width:32px; }
+  .pipe-stage-name{ font-size:var(--fs-sm); }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .pipe-board{ max-width:calc(52vh * var(--cols, 5) / var(--rows, 5)); }
+  .pipe-top{ display:none; }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>판교 버그 잡기 · 성남 미니게임 랜드</title>
+<meta name="description" content="판교테크노밸리 오피스 창문에서 튀어나오는 버그를 60초 안에 잡는 반응속도 게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🐛 판교 버그 잡기 <small>60초 반응속도</small></h1>
+
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">시간</span>
+        <span class="hud__value num" id="hudTime">60</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">점수</span>
+        <span class="hud__value num" id="hudScore">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">콤보</span>
+        <span class="hud__value num" id="hudCombo">x0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">실수</span>
+        <span class="hud__value"><span class="lives" id="hudLives" role="img" aria-label="성나미 오타격 0 / 5"></span></span>
+      </div>
+    </div>
+
+    <div class="bug-meter">
+      <div class="progress" id="timeBar"><i style="width:100%"></i></div>
+      <span class="chip chip--blue" id="lvChip">Lv.1</span>
+    </div>
+
+    <div class="game-stage" id="stage">
+      <div class="bug-field">
+        <div class="bug-grid" id="grid" role="group" aria-label="판교 오피스 창문 3 곱하기 3"></div>
+      </div>
+
+      <svg class="skyline" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4D96D6"/>
+            <stop offset="100%" stop-color="#00417A"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#skyGrad)" opacity=".22">
+          <rect x="0"   y="46" width="44" height="44"/>
+          <rect x="48"  y="26" width="34" height="64"/>
+          <rect x="86"  y="54" width="40" height="36"/>
+          <rect x="130" y="14" width="30" height="76"/>
+          <rect x="164" y="38" width="46" height="52"/>
+          <rect x="214" y="58" width="36" height="32"/>
+          <rect x="254" y="22" width="32" height="68"/>
+          <rect x="290" y="44" width="44" height="46"/>
+          <rect x="338" y="30" width="30" height="60"/>
+          <rect x="372" y="56" width="28" height="34"/>
+        </g>
+        <g fill="#F6AB00" opacity=".35">
+          <rect x="56"  y="34" width="6" height="6"/><rect x="68" y="34" width="6" height="6"/>
+          <rect x="56"  y="48" width="6" height="6"/><rect x="68" y="48" width="6" height="6"/>
+          <rect x="138" y="24" width="6" height="6"/><rect x="138" y="38" width="6" height="6"/>
+          <rect x="262" y="32" width="6" height="6"/><rect x="272" y="32" width="6" height="6"/>
+          <rect x="262" y="46" width="6" height="6"/>
+          <rect x="346" y="40" width="6" height="6"/><rect x="356" y="40" width="6" height="6"/>
+        </g>
+      </svg>
+
+      <div class="edge-glow" id="edgeGlow" aria-hidden="true"></div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>버그를 잡아라!</h2>
+        <p>창문에서 튀어나오는 <b>버그</b>를 빠르게 탭하세요.
+           <b>성나미</b>는 동료 개발자예요 — 때리면 감점, 5번이면 빌드 실패!</p>
+        <button class="btn btn--primary btn--lg" id="btnStart" type="button">시작하기</button>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--ghost btn--sm" id="btnRestart" type="button">다시 시작</button>
+    </div>
+
+    <p class="game-hint" id="hint" aria-live="polite">키보드: 숫자키 1~9 (좌상단이 1) · 방향키로 이동 후 Enter</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

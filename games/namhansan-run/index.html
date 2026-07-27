@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>남한산성 성곽 달리기 · 성남 미니게임 랜드</title>
+<meta name="description" content="성나미가 남한산성 성곽길을 달리며 장애물을 피하고 성남 별을 모으는 엔드리스 러너.">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🏃 남한산성 성곽 달리기 <small>점프 · 슬라이드로 성곽길을 완주하세요</small></h1>
+
+    <div class="hud" id="hud">
+      <div class="hud__item">
+        <span class="hud__label">생명</span>
+        <span class="lives" id="hudLives" aria-label="남은 생명"><span>❤</span><span>❤</span><span>❤</span></span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">거리</span>
+        <span class="hud__value num" id="hudDist">0m</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">별</span>
+        <span class="hud__value num" id="hudStars">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">코인</span>
+        <span class="hud__value num" id="hudCoins">0</span>
+      </div>
+      <div class="hud__item hud__item--wide">
+        <span class="hud__label">점수</span>
+        <span class="hud__value num" id="hudScore">0</span>
+      </div>
+    </div>
+
+    <div class="game-stage game-stage--flat" id="stage">
+      <canvas id="runCanvas" width="960" height="540" role="img"
+              aria-label="남한산성 성곽을 달리는 성나미 게임 화면"></canvas>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>남한산성 성곽 달리기</h2>
+        <p>돌무더기는 <b>점프</b>, 낮은 성문 아치는 <b>슬라이드</b>!<br>
+           길게 누를수록 높이 뜁니다. 골드 별과 코인을 모아 점수를 올리세요.</p>
+        <button class="btn btn--primary btn--lg" id="btnStart" type="button">시작하기</button>
+        <p class="run-keys">Space / ↑ 점프 · ↓ 슬라이드 · P 일시정지</p>
+      </div>
+
+      <div class="start-overlay" id="pauseOverlay" hidden>
+        <div class="start-overlay__mascot" id="pauseMascot"></div>
+        <h2>일시정지</h2>
+        <p>잠시 쉬어가는 중입니다. 준비되면 이어서 달려요!</p>
+        <button class="btn btn--primary btn--lg" id="btnResume" type="button">이어하기</button>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--primary btn--lg run-btn" id="btnJump" type="button" aria-label="점프">⬆ 점프</button>
+      <button class="btn btn--secondary btn--lg run-btn" id="btnSlide" type="button" aria-label="슬라이드">⬇ 슬라이드</button>
+      <button class="btn btn--ghost btn--sm" id="btnPause" type="button">⏸ 일시정지</button>
+      <button class="btn btn--ghost btn--sm" id="btnTapMode" type="button">탭: 좌/우</button>
+    </div>
+
+    <p class="game-hint" id="hint">화면 왼쪽 탭 = 점프(길게 누르면 높이 점프), 오른쪽 탭 = 슬라이드. 아래로 스와이프해도 슬라이드!</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
