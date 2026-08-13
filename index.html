@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>성남 미니게임 랜드 — 성나미와 함께 즐기는 성남시 미니게임</title>
-<meta name="description" content="판교부터 남한산성까지, 성남시를 즐기며 배우는 5가지 HTML5 미니게임. 설치 없이 브라우저에서 바로 플레이하고 뱃지를 모아보세요.">
+<meta name="description" content="판교부터 남한산성까지, 성남시를 즐기며 배우는 11가지 HTML5 미니게임. 15초면 끝나는 퀵플레이 6종 포함. 설치 없이 브라우저에서 바로 플레이하고 뱃지를 모아보세요.">
 <meta name="theme-color" content="#F6AB00">
 <meta name="format-detection" content="telephone=no">
 
@@ -33,7 +33,7 @@
       <div class="hero__copy">
         <p class="hero__eyebrow"><span class="chip chip--gold">성남시 홍보 미니게임</span></p>
         <h1 id="heroTitle">성나미와 함께!<br>성남 미니게임 랜드</h1>
-        <p class="hero__desc">판교부터 남한산성까지, 성남시를 즐기며 배우는 5가지 미니게임</p>
+        <p class="hero__desc">판교부터 남한산성까지, 성남시를 즐기며 배우는 11가지 미니게임<br><b>15초면 끝나는 퀵플레이 6종</b>도 새로 추가됐어요!</p>
         <p class="hero__cta">
           <a class="btn btn--primary btn--lg" href="#games">지금 플레이 ↓</a>
         </p>
@@ -52,11 +52,22 @@
     </div>
   </section>
 
-  <!-- ⑤ 게임 카드 그리드 -->
-  <section class="section" id="games" aria-labelledby="gamesTitle">
+  <!-- ⑤-1 퀵플레이 카드 그리드 (15초 컷) -->
+  <section class="section" id="games" aria-labelledby="quickTitle">
     <div class="container">
       <header class="section__head">
-        <h2 id="gamesTitle">미니게임 5종</h2>
+        <h2 id="quickTitle">⚡ 15초 퀵플레이 6종</h2>
+        <p class="section__sub">한 판이 15초 안에 끝나요. 점수만 남기고 바로 다시 도전!</p>
+      </header>
+      <ul class="game-grid" id="quickGrid"></ul>
+    </div>
+  </section>
+
+  <!-- ⑤-2 정규 게임 카드 그리드 -->
+  <section class="section section--alt" id="mainGames" aria-labelledby="gamesTitle">
+    <div class="container">
+      <header class="section__head">
+        <h2 id="gamesTitle">정규 미니게임 5종</h2>
         <p class="section__sub">카드를 선택하면 바로 시작합니다. 기록은 이 브라우저에만 저장돼요.</p>
       </header>
       <ul class="game-grid" id="gameGrid"></ul>
@@ -64,7 +75,7 @@
   </section>
 
   <!-- ⑥ 뱃지 -->
-  <section class="section section--alt" id="badges" aria-labelledby="badgesTitle">
+  <section class="section" id="badges" aria-labelledby="badgesTitle">
     <div class="container">
       <header class="section__head">
         <h2 id="badgesTitle">뱃지 컬렉션</h2>
@@ -75,7 +86,7 @@
   </section>
 
   <!-- ⑦ 성남 소개 스트립 -->
-  <section class="section" id="spots" aria-labelledby="spotsTitle">
+  <section class="section section--alt" id="spots" aria-labelledby="spotsTitle">
     <div class="container">
       <header class="section__head">
         <h2 id="spotsTitle">게임 속 성남 이야기</h2>

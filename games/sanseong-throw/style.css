@@ -1,0 +1,138 @@
+/* ============================================================
+   sanseong-throw — 남한산성 창 던지기
+   core CSS(tokens/base/components/game-shell) 이후에 로드됨
+   ============================================================ */
+
+.game-shell__body{ --stage-max: 560px; }
+
+/* ── 스테이지 ── */
+#stage{
+  padding:0;
+  background:var(--g-sky);
+  touch-action:manipulation;
+}
+
+/* ── 씬 (SVG + 성나미 오버레이) ── */
+.th-scene{
+  position:relative;
+  width:100%;
+  line-height:0;
+}
+.th-scene__svg svg{
+  display:block;
+  width:100%; height:auto;
+}
+/* 성곽 위 투척수 — SVG 좌표(발사점 x=26/560, 지면 y=250/300)에 맞춘 % 배치 */
+.th-nami{
+  position:absolute;
+  left:1%; bottom:16.6%;
+  width:13%;
+  pointer-events:none;
+}
+.th-nami svg{ width:100%; height:auto; }
+
+/* ── 착탄 인라인 피드백 (모달 아님 · 300ms) ── */
+.th-feedback{
+  position:absolute;
+  left:50%; top:var(--sp-4);
+  transform:translateX(-50%);
+  z-index:calc(var(--z-hud) + 2);
+  display:flex; align-items:baseline; gap:var(--sp-2);
+  padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--r-pill);
+  background:var(--sn-white);
+  border:2px solid var(--c-border);
+  box-shadow:var(--sh-2);
+  white-space:nowrap;
+  animation:th-fb-in var(--dur-fast) var(--ease-pop);
+}
+.th-feedback[hidden]{ display:none; }
+.th-feedback.is-hit{
+  background:var(--g-gold);
+  border-color:var(--sn-gold-dark);
+  box-shadow:var(--sh-gold);
+}
+.th-feedback__main{
+  font-family:var(--font-num); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-lg); font-weight:800; color:var(--c-text);
+}
+.th-feedback__sub{
+  font-size:var(--fs-sm); font-weight:700; color:var(--c-text-sub);
+}
+.th-feedback.is-hit .th-feedback__main,
+.th-feedback.is-hit .th-feedback__sub{ color:var(--c-on-gold); }
+
+@keyframes th-fb-in{
+  from{ opacity:0; transform:translateX(-50%) translateY(-6px); }
+  to  { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+
+/* ── 게이지 2종 (각도 / 파워) ── */
+.th-gauges{
+  display:flex; flex-direction:column; gap:var(--sp-2);
+}
+.th-gauge{
+  display:flex; flex-direction:column; gap:var(--sp-2);
+  padding:var(--sp-3) var(--sp-4);
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-1);
+  opacity:.55;
+  transition:opacity var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+/* 지금 움직이는 게이지만 또렷하게 — 두 게이지는 동시에 움직이지 않는다 */
+.th-gauge.is-live{ opacity:1; border-color:var(--sn-gold); }
+.th-gauge.is-locked{ opacity:1; }
+
+.th-gauge__head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:var(--sp-2);
+  font-size:var(--fs-xs); font-weight:700; color:var(--c-text-sub);
+}
+.th-gauge__range{ font-weight:600; opacity:.75; }
+.th-gauge__val{
+  font-size:var(--fs-lg); font-weight:800; color:var(--sn-gold-dark);
+}
+.th-gauge.is-locked .th-gauge__val{ color:var(--sn-red); }
+
+.th-gauge__track{
+  position:relative;
+  height:18px;
+  border-radius:var(--r-pill);
+  background:var(--sn-gray-100);
+  border:1px solid var(--c-border);
+  overflow:visible;
+}
+.th-gauge__fill{
+  position:absolute; inset:1px auto 1px 1px;
+  width:0%;
+  border-radius:var(--r-pill);
+  background:linear-gradient(90deg, var(--sn-blue-light) 0%, var(--sn-gold) 62%, var(--sn-red) 100%);
+}
+.th-gauge__marker{
+  position:absolute;
+  top:50%; left:0%;
+  width:16px; height:16px;
+  margin:-8px 0 0 -8px;
+  border-radius:var(--r-xs);
+  background:var(--sn-white);
+  border:3px solid var(--sn-gold-dark);
+  box-shadow:var(--sh-1);
+  transform:rotate(45deg);
+}
+.th-gauge.is-locked .th-gauge__marker{ border-color:var(--sn-red); }
+
+/* 자동 잠금 잔여 시간 (공통 .progress 재사용) */
+.th-gauge__lock{ height:5px; }
+
+/* ── 반응형 ── */
+@media (max-width:479px){
+  .th-gauge{ padding:var(--sp-2) var(--sp-3); }
+  .th-gauge__val{ font-size:var(--fs-md); }
+  .th-feedback{ padding:var(--sp-1) var(--sp-3); }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .th-scene{ max-width:420px; margin-inline:auto; }
+  .th-gauges{ flex-direction:row; }
+  .th-gauge{ flex:1; }
+}

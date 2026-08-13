@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9.19초 스톱워치 · 성남 미니게임 랜드</title>
+<meta name="description" content="숫자가 가려진 뒤에도 정확히 9.19초에 멈추는 성남 정밀 타이밍 미니게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">⏱️ 9.19초 스톱워치 <small>단 한 번의 정지 · 블라인드 타이밍</small></h1>
+
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">목표</span>
+        <span class="hud__value num" id="hudTarget">9.19초</span>
+      </div>
+      <div class="hud__item hud__item--wide">
+        <span class="hud__label">상태</span>
+        <span class="hud__value" id="hudPhase" aria-live="polite">대기</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">최고</span>
+        <span class="hud__value num" id="hudBest">0</span>
+      </div>
+    </div>
+
+    <div class="game-stage" id="stage">
+
+      <div class="sw-clock" id="swClock">
+        <svg class="sw-ring" id="swRing" viewBox="0 0 320 320" aria-hidden="true" focusable="false"></svg>
+        <div class="sw-runner" id="swRunner" aria-hidden="true"></div>
+
+        <div class="sw-readout">
+          <div class="sw-ribbon" id="swRibbon" hidden>⭐ 完 · 9.19 PERFECT ⭐</div>
+          <div class="sw-big num" id="swBig">00.00</div>
+          <div class="sw-seg" id="swSeg">대기 중</div>
+        </div>
+      </div>
+
+      <div class="sw-fog" id="swFog" aria-hidden="true"></div>
+      <p class="sr-only" id="swLive" aria-live="polite"></p>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>9.19초 스톱워치</h2>
+        <p><b>5초</b>부터 소수점이, <b>7초</b>부터 숫자가 전부 사라집니다. 오직 몸의 리듬으로 <b>9.19초</b>에 멈추세요. 기회는 <b>단 한 번!</b></p>
+        <button class="btn btn--primary btn--lg" id="startBtn" type="button">게임 시작</button>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--primary btn--lg btn--block" id="stopBtn" type="button" disabled>정 지</button>
+    </div>
+
+    <p class="game-hint" id="hint">[게임 시작]을 누르면 3-2-1 카운트다운 후 계측이 시작됩니다.</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

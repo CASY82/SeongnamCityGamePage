@@ -54,8 +54,12 @@ roundRect(ctx,x,y,w,h,r)   reduceMotion() -> Boolean
 ## 3. `SNM.store`
 
 ```js
-GAME_IDS   // ['roulette','pangyo-bug','moran-memory','tancheon-pipe','namhansan-run']
+GAME_IDS   // 정규 5종 + 퀵플레이 6종 = 11개
+           // ['roulette','pangyo-bug','moran-memory','tancheon-pipe','namhansan-run',
+           //  'stopwatch-919','sanseong-throw','lucky-dice','tancheon-pedal','pangyo-drone','star-count']
+QUICK_IDS  // 15초 퀵플레이 6종만. 허브에서 별도 섹션으로 렌더
 GAME_META  // { roulette:{name,icon,genre,stars}, ... }  ← 허브 카드에서 사용
+           // 퀵플레이 게임은 quick:true 플래그를 추가로 가짐
 getAll() -> {scores, profile, settings}
 getGame(id) -> {best,last,plays,lastPlayedAt,meta}
 submitScore(id, score, meta) -> {isNewBest,best,prevBest,gainedBadges,saved}
@@ -74,6 +78,15 @@ resetAll()   isPersistent()
 | `tancheon-pipe` | `{ allStagesCleared:Boolean }` |
 | `namhansan-run` | `{ bestDistanceM:Number }` |
 | `roulette` | `{}` |
+| `stopwatch-919` | `{ bestAccuracyPct:Number, perfectStop:Boolean }` |
+| `sanseong-throw` | `{ longestThrowM:Number, tripleHit:Boolean }` |
+| `lucky-dice` | `{ bestHandRank:Number, fiveOfKind:Boolean }` |
+| `tancheon-pedal` | `{ bestDistanceM:Number, topSpeedKmh:Number }` |
+| `pangyo-drone` | `{ bullseyes:Number, allOnPad:Boolean }` |
+| `star-count` | `{ perfectRounds:Number, maxStars:Number }` |
+
+> `meta` 병합은 **숫자=최대값 유지 / 불리언=true 우선** 입니다.
+> 따라서 **작을수록 좋은 값(오차 ms 등)은 그대로 제출하면 안 됩니다.** 정확도 %처럼 뒤집어서 제출하세요.
 
 ## 4. `SNM.audio`
 

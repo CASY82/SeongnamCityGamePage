@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성나미 별 세기 · 성남 미니게임 랜드</title>
+<meta name="description" content="성남의 밤하늘에 0.5초간 뿌려진 별의 개수를 순간적으로 세어 답하는 시각 작업기억 미니게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">⭐ 성나미 별 세기 <small>0.5초의 반짝임 · 5라운드</small></h1>
+
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">라운드</span>
+        <span class="hud__value num" id="hudRound">1/5</span>
+      </div>
+      <div class="hud__item hud__item--wide">
+        <span class="hud__label">누적 점수</span>
+        <span class="hud__value num" id="hudScore">0</span>
+      </div>
+      <div class="hud__item hud__item--wide" id="hudAnswerItem">
+        <span class="hud__label">응답 시간</span>
+        <span class="hud__value num" id="hudAnswerText">2.0</span>
+        <div class="progress sc-answerbar" id="hudAnswer" aria-hidden="true"><i style="width:100%"></i></div>
+      </div>
+    </div>
+
+    <div class="game-stage" id="stage">
+      <div class="sc-sky" id="sky" aria-hidden="true">
+        <div class="sc-horizon" id="horizon" aria-hidden="true"></div>
+        <div class="sc-stars" id="starLayer" aria-hidden="true"></div>
+        <div class="sc-nami" id="stageNami" aria-hidden="true"></div>
+        <div class="sc-judge" id="judge" aria-hidden="true"></div>
+        <p class="sc-place" id="placeName" aria-hidden="true">탄천 야경</p>
+      </div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>성나미 별 세기</h2>
+        <p>성나미가 뿌린 <b>골드 별</b>의 개수를 세어 숫자 버튼으로 답하세요. <b>파란 원(창문 불빛)은 세지 않습니다.</b> 빠를수록 보너스! 5라운드 합산 승부.</p>
+        <button class="btn btn--primary btn--lg" id="startBtn" type="button">게임 시작</button>
+      </div>
+    </div>
+
+    <div class="sc-pad" id="numPad" role="group" aria-label="별 개수 선택"></div>
+
+    <p class="game-hint" id="hint">[게임 시작]을 눌러 첫 라운드를 시작하세요.</p>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

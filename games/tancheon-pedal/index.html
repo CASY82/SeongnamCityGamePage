@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>탄천 자전거 질주 · 성남 미니게임 랜드</title>
+<meta name="description" content="10초 동안 좌우 페달을 교대로 밟아 탄천 자전거길을 멀리 달리는 연타 미니게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🚲 탄천 자전거 질주 <small>좌↔우 교대 연타 · 10초</small></h1>
+
+    <div class="hud">
+      <div class="hud__item" id="hudTimeItem">
+        <span class="hud__label">남은 시간</span>
+        <span class="hud__value num" id="hudTime">10.0s</span>
+      </div>
+      <div class="hud__item hud__item--wide">
+        <span class="hud__label">속도</span>
+        <span class="hud__value num" id="hudSpeed">0.0km/h</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">거리</span>
+        <span class="hud__value num" id="hudDist">0.0m</span>
+      </div>
+    </div>
+
+    <div class="progress" id="timeBar"><i></i></div>
+
+    <div class="game-stage" id="stage">
+      <div class="pd-scene" id="scene">
+        <div class="pd-scene__svg" id="sceneSvg"></div>
+        <div class="pd-rider" id="riderWrap"></div>
+        <div class="pd-sign" id="sign" hidden aria-hidden="true">
+          <span class="pd-sign__icon" id="signIcon">▬</span>
+          <span class="pd-sign__text" id="signText">정자교 평지</span>
+        </div>
+      </div>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>탄천 자전거 질주</h2>
+        <p><b>좌 → 우 → 좌</b> 순서로 <b>교대</b>로만 페달이 돌아갑니다. 같은 쪽을 연속으로 누르면 헛돕니다. <b>10초</b> 동안 가장 멀리 달려보세요!</p>
+        <button class="btn btn--primary btn--lg" id="startBtn" type="button">게임 시작</button>
+      </div>
+    </div>
+
+    <div class="pd-cadence">
+      <span class="pd-cadence__label">케이던스</span>
+      <div class="progress pd-cadence__bar" id="cadenceBar"><i></i></div>
+      <span class="pd-cadence__val num" id="cadenceVal">0 rpm</span>
+    </div>
+
+    <div class="pd-pedals" id="pedals">
+      <button class="pd-pedal" type="button" id="pedalL" aria-label="왼쪽 페달 밟기">
+        <span class="pd-pedal__mark" aria-hidden="true">◀</span>
+        <span class="pd-pedal__title">좌</span>
+        <span class="pd-pedal__keys">← / A / Z</span>
+        <span class="pd-pedal__next">🔆 다음 차례</span>
+      </button>
+      <button class="pd-pedal" type="button" id="pedalR" aria-label="오른쪽 페달 밟기">
+        <span class="pd-pedal__mark" aria-hidden="true">▶</span>
+        <span class="pd-pedal__title">우</span>
+        <span class="pd-pedal__keys">→ / D / M</span>
+        <span class="pd-pedal__next">🔆 다음 차례</span>
+      </button>
+    </div>
+
+    <p class="game-hint" id="hint">[게임 시작]을 누르면 3-2-1 카운트다운 후 10초간 주행합니다.</p>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

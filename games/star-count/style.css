@@ -1,0 +1,152 @@
+/* ============================================================
+   star-count — 성나미 별 세기
+   core CSS(tokens/base/components/game-shell) 이후에 로드됨
+   색상·간격·라운드·그림자는 tokens.css 변수만 사용한다
+   ============================================================ */
+
+.game-shell__body{ --stage-max: 520px; }
+
+#stage{ padding:var(--sp-3); }
+
+/* ── 밤하늘 ── */
+.sc-sky{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.4 / 1;
+  min-height:200px; max-height:320px;
+  border-radius:var(--r-md);
+  overflow:hidden;
+  background:linear-gradient(180deg,
+    var(--sn-gray-900) 0%,
+    var(--sn-blue-dark) 58%,
+    var(--sn-blue) 100%);
+  box-shadow:var(--sh-inset);
+}
+
+/* 라운드 장소 라벨 */
+.sc-place{
+  position:absolute; top:var(--sp-2); left:var(--sp-3);
+  margin:0;
+  font-size:var(--fs-xs); font-weight:700;
+  color:var(--sn-white); opacity:.7;
+  letter-spacing:.02em;
+}
+
+/* 지평선 실루엣 */
+.sc-horizon{
+  position:absolute; left:0; right:0; bottom:0;
+  height:70px; line-height:0;
+}
+.sc-horizon svg{ width:100%; height:100%; display:block; }
+
+/* 성나미 (별을 뿌리는 쪽) */
+.sc-nami{
+  position:absolute; right:var(--sp-3); bottom:var(--sp-2);
+  width:48px; line-height:0;
+}
+
+/* ── 별 / 방해물 레이어 ── */
+.sc-stars{ position:absolute; inset:0; }
+
+.sc-star{
+  position:absolute;
+  transform:translate(-50%, -50%);
+  filter:drop-shadow(0 0 4px var(--sn-gold-light));
+}
+.sc-glow{
+  position:absolute;
+  transform:translate(-50%, -50%);
+  border-radius:var(--r-pill);
+  background:radial-gradient(circle, var(--sn-gold-light) 0%, transparent 70%);
+  opacity:.45;
+  pointer-events:none;
+}
+/* 방해물 = 블루 원 + 십자 플레어 (별과 실루엣이 다름) */
+.sc-deco{
+  position:absolute;
+  transform:translate(-50%, -50%);
+}
+
+/* 등장 80ms — reduceMotion 시 JS 가 클래스를 붙이지 않는다(노출 시간은 불변) */
+.sc-star.is-in, .sc-deco.is-in{ animation:sc-flash-in 80ms var(--ease-out) both; }
+@keyframes sc-flash-in{
+  from{ opacity:0; transform:translate(-50%, -50%) scale(.4); }
+  to  { opacity:1; transform:translate(-50%, -50%) scale(1); }
+}
+
+/* ── 판정 오버레이 (200ms) ── */
+.sc-judge{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:var(--sp-1);
+  opacity:0; pointer-events:none;
+}
+.sc-judge.is-on{ opacity:1; }
+.sc-judge__ring{
+  position:absolute;
+  width:132px; height:132px;
+  border-radius:var(--r-pill);
+  border:6px solid var(--sn-gold);
+  animation:sc-ring 200ms var(--ease-out) both;
+}
+.sc-judge.is-bad .sc-judge__ring{ border-color:var(--sn-red); }
+.sc-judge__num{
+  position:relative;
+  font-size:var(--fs-2xl); font-weight:800;
+  color:var(--sn-white);
+}
+.sc-judge__tag{
+  position:relative;
+  font-size:var(--fs-sm); font-weight:800;
+  color:var(--sn-gold-light);
+}
+.sc-judge.is-bad .sc-judge__tag{ color:var(--sn-red-light); }
+@keyframes sc-ring{
+  from{ transform:scale(.5); opacity:.2; }
+  to  { transform:scale(1);  opacity:1; }
+}
+
+/* ── 숫자 그리드 (4열 × 4행 고정 높이) ── */
+.sc-pad{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  grid-auto-rows:56px;
+  gap:var(--sp-2);
+  width:100%;
+}
+.sc-num{
+  display:flex; align-items:center; justify-content:center;
+  min-height:56px;
+  padding:0;
+  font-family:var(--font-num);
+  font-size:var(--fs-lg); font-weight:800;
+  color:var(--c-text);
+  background:var(--c-surface);
+  border:2px solid var(--sn-gray-300);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-1);
+  cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-pop),
+             border-color var(--dur-fast) var(--ease-out);
+}
+.sc-num:disabled{ opacity:.4; cursor:default; box-shadow:none; }
+.sc-num:not(:disabled):hover{ transform:translateY(-2px); border-color:var(--sn-gold); }
+.sc-num:not(:disabled):active{ transform:translateY(1px); }
+.sc-pad.is-live .sc-num:not(:disabled){ border-color:var(--sn-gold); }
+.sc-num--ph{ visibility:hidden; }
+
+/* ── HUD 응답 진행바 ── */
+.sc-answerbar{ width:100%; max-width:140px; margin-top:var(--sp-1); }
+
+/* ── 반응형 ── */
+@media (max-width:479px){
+  .sc-sky{ max-height:250px; }
+  .sc-pad{ grid-auto-rows:52px; gap:var(--sp-1); }
+  .sc-num{ min-height:52px; font-size:var(--fs-md); }
+  .sc-judge__ring{ width:110px; height:110px; }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .sc-sky{ max-height:190px; }
+  .sc-horizon{ height:52px; }
+  .sc-nami{ width:38px; }
+}

@@ -139,6 +139,10 @@ html{ scroll-behavior:smooth; }
 }
 .game-card:active{ transform:translateY(-2px); }
 
+/* 15초 퀵플레이 카드 — 골드 상단 라인으로 구분 */
+.game-card--quick{ border-top:3px solid var(--sn-gold); }
+.game-card--quick .game-card__thumb{ background:#FFF6DF; }
+
 .game-card__thumb{
   position:relative; overflow:hidden;
   aspect-ratio:16 / 10;

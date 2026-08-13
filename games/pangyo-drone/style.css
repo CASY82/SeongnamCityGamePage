@@ -1,0 +1,39 @@
+/* ============================================================
+   pangyo-drone — 판교 드론 배송
+   core CSS(tokens/base/components/game-shell) 이후에 로드됨
+   ============================================================ */
+
+.game-shell__body{ --stage-max: 640px; }
+
+/* ── 캔버스 래퍼 (스테이지는 --flat 이라 배경이 없다) ── */
+.dr-wrap{
+  position:relative;
+  width:100%;
+  max-width:640px;
+  margin-inline:auto;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  border:1px solid var(--c-border);
+  box-shadow:var(--sh-2);
+  background:var(--g-sky);
+  line-height:0;
+}
+
+/* 논리 해상도 640×560 — 인라인 px 은 fitCanvas 가 DPR 대응으로 채운다 */
+.dr-canvas{
+  display:block;
+  width:100%;
+  max-width:640px;
+  aspect-ratio:640 / 560;
+  margin-inline:auto;
+  touch-action:manipulation;
+  user-select:none; -webkit-user-select:none;
+}
+
+/* 바람 HUD 강조 (3라운드) */
+#hudWindItem.is-wind .hud__value{ color:var(--sn-blue); font-weight:800; }
+
+/* ── 반응형 ── */
+@media (max-height:480px) and (orientation:landscape){
+  .dr-wrap{ max-width:420px; }
+}

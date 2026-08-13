@@ -10,7 +10,7 @@ SNM.badge = (function () {
     { id: 'first_play',    name: '첫걸음',        icon: '👟', desc: '아무 게임이나 1회 플레이',
       test: function (c) { return c.totalPlays >= 1; } },
 
-    { id: 'all_games',     name: '성남 완주',      icon: '🗺️', desc: '5개 게임 전부 1회 이상 플레이',
+    { id: 'all_games',     name: '성남 완주',      icon: '🗺️', desc: '모든 미니게임 1회 이상 플레이',
       test: function (c) { return SNM.store.GAME_IDS.every(function (id) { return c.g(id).plays >= 1; }); } },
 
     { id: 'lucky_star',    name: '럭키스타',       icon: '⭐', desc: '행운 룰렛 2,500점 이상',

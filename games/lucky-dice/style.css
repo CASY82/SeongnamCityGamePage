@@ -1,0 +1,116 @@
+/* ============================================================
+   lucky-dice — 성남 오복 주사위
+   core CSS(tokens/base/components/game-shell) 이후에 로드됨
+   색상·간격·라운드·그림자는 tokens.css 변수만 사용한다
+   ============================================================ */
+
+.game-shell__body{ --stage-max: 480px; }
+
+/* ── 스테이지 : 모란장 좌판 천막 스트라이프 ── */
+#stage{
+  background:
+    repeating-linear-gradient(135deg,
+      transparent 0 22px,
+      var(--sn-gray-50) 22px 44px),
+    var(--g-hero);
+  align-content:center;
+}
+
+.dc-table{
+  display:flex; flex-direction:column; align-items:center;
+  gap:var(--sp-4);
+  width:100%;
+}
+
+/* ── 주사위 판 ── */
+.dc-board{
+  display:flex; justify-content:center; align-items:flex-end;
+  gap:var(--sp-2);
+  width:100%;
+  padding-top:var(--sp-3);          /* 킵 압정이 잘리지 않도록 여유 */
+}
+
+.dc-die{
+  position:relative;
+  flex:1 1 0;
+  min-width:44px; max-width:84px;
+  aspect-ratio:1 / 1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px;
+  padding:var(--sp-1);
+  background:var(--c-surface);
+  border:2px solid var(--sn-gray-200);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-2);
+  cursor:pointer;
+  transition:transform var(--dur-base) var(--ease-pop),
+             border-color var(--dur-fast) var(--ease-out),
+             box-shadow var(--dur-base) var(--ease-out);
+}
+.dc-die:disabled{ cursor:default; }
+
+.dc-die__face{ display:block; width:76%; line-height:0; }
+.dc-die__face svg{ width:100%; height:auto; display:block; }
+
+/* 킵 상태 : 색 + 테두리 굵기 + 압정 + 텍스트 라벨 (색 외 단서 3종) */
+.dc-die__pin{
+  position:absolute; top:-9px; right:-6px;
+  line-height:0;
+  display:none;
+}
+.dc-die__tag{
+  font-size:var(--fs-xs); font-weight:800; line-height:1.1;
+  color:var(--sn-gold-dark);
+  min-height:1.1em;
+}
+.dc-die.is-kept{
+  border:3px solid var(--sn-gold);
+  box-shadow:var(--sh-gold);
+  transform:translateY(-6px);
+}
+.dc-die.is-kept .dc-die__pin{ display:block; }
+
+/* 굴림 이펙트 (각 주사위 animation-delay 는 JS 에서 i*45ms) */
+.dc-die.is-rolling{ animation:dc-roll 600ms var(--ease-out) both; }
+@keyframes dc-roll{
+  0%  { transform:rotate(0deg)    scale(1); }
+  55% { transform:rotate(220deg)  scale(1.12); }
+  100%{ transform:rotate(360deg)  scale(1); }
+}
+
+/* ── 현재 족보 ── */
+.dc-hand{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  width:100%;
+  padding:var(--sp-2) var(--sp-3);
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-1);
+  text-align:center;
+}
+.dc-hand__label{ font-size:var(--fs-xs); font-weight:700; color:var(--c-text-sub); }
+.dc-hand__name{ font-size:var(--fs-lg); font-weight:800; color:var(--sn-gold-dark); }
+.dc-hand__pts{ font-size:var(--fs-xs); color:var(--c-text-sub); }
+
+/* ── 성나미 + 복주머니 ── */
+.dc-nami{
+  display:flex; align-items:flex-end; justify-content:center; gap:var(--sp-2);
+}
+.dc-nami__mascot{ width:56px; }
+.dc-nami__pouch{ line-height:0; }
+
+/* ── HUD 판단 시간 진행바 ── */
+.dc-timer{ width:100%; max-width:120px; margin-top:var(--sp-1); }
+
+/* ── 반응형 ── */
+@media (max-width:479px){
+  .dc-board{ gap:var(--sp-1); }
+  .dc-die{ max-width:66px; }
+  .dc-table{ gap:var(--sp-3); }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .dc-table{ gap:var(--sp-2); }
+  .dc-die{ max-width:64px; }
+  .dc-nami{ display:none; }
+}

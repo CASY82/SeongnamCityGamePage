@@ -1,0 +1,158 @@
+/* ============================================================
+   tancheon-pedal — 탄천 자전거 질주
+   core CSS(tokens/base/components/game-shell) 이후에 로드됨
+   ============================================================ */
+
+.game-shell__body{ --stage-max: 600px; }
+
+/* 연타 게임 — 더블탭 줌·텍스트 선택·롱프레스 메뉴 차단 */
+.pd-pedals,
+.pd-pedal,
+#stage{
+  touch-action:manipulation;
+  user-select:none; -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ── 스테이지 ── */
+#stage{
+  padding:0;
+  background:var(--g-sky);
+}
+
+/* ── 씬 (SVG + 라이더 오버레이 + 구간 표지판) ── */
+.pd-scene{
+  position:relative;
+  width:100%;
+  line-height:0;
+}
+.pd-scene__svg svg{
+  display:block;
+  width:100%; height:auto;
+}
+/* 자전거 안장 위 성나미 — SVG 좌표(크랭크 x=172/600, 노면 y=168/240)에 맞춘 % 배치 */
+.pd-rider{
+  position:absolute;
+  left:21.5%; top:34%;
+  width:12.5%;
+  pointer-events:none;
+}
+.pd-rider svg{ width:100%; height:auto; }
+
+/* 구간 표지판 (전환 0.5초 전 슬라이드 인) */
+.pd-sign{
+  position:absolute;
+  left:50%; top:var(--sp-3);
+  transform:translate(-50%, -140%);
+  z-index:calc(var(--z-hud) + 2);
+  display:flex; align-items:center; gap:var(--sp-2);
+  padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--r-pill);
+  background:var(--g-gold);
+  color:var(--c-on-gold);
+  border:2px solid var(--sn-gold-dark);
+  box-shadow:var(--sh-gold);
+  font-size:var(--fs-sm); font-weight:800;
+  white-space:nowrap;
+  opacity:0;
+  transition:transform var(--dur-base) var(--ease-pop), opacity var(--dur-base) var(--ease-out);
+}
+.pd-sign[hidden]{ display:none; }
+.pd-sign.is-in{ transform:translate(-50%, 0); opacity:1; }
+.pd-sign__icon{ font-size:var(--fs-md); }
+
+/* ── 케이던스 바 ── */
+.pd-cadence{
+  display:flex; align-items:center; gap:var(--sp-3);
+  padding:var(--sp-2) var(--sp-4);
+  background:var(--c-surface);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  box-shadow:var(--sh-1);
+}
+.pd-cadence__label{
+  font-size:var(--fs-xs); font-weight:700; color:var(--c-text-sub);
+  flex:0 0 auto;
+}
+.pd-cadence__bar{ flex:1; }
+.pd-cadence__val{
+  flex:0 0 auto;
+  font-size:var(--fs-sm); font-weight:800; color:var(--sn-gold-dark);
+  min-width:7ch; text-align:right;
+}
+
+/* ── 좌/우 페달 버튼 (터치 타깃 최소 140×140px) ── */
+.pd-pedals{
+  display:flex; gap:var(--sp-3);
+}
+.pd-pedal{
+  flex:1 1 0;
+  min-width:140px; min-height:140px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:var(--sp-1);
+  padding:var(--sp-3);
+  border-radius:var(--r-lg);
+  background:var(--sn-gray-100);
+  border:3px solid var(--c-border);
+  box-shadow:var(--sh-1);
+  color:var(--c-text);
+  transition:transform var(--dur-fast) var(--ease-out),
+             background var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out);
+}
+.pd-pedal:disabled{ opacity:.5; cursor:default; }
+.pd-pedal__mark{ font-size:var(--fs-xl); line-height:1; color:var(--c-text-sub); }
+.pd-pedal__title{ font-size:var(--fs-2xl); font-weight:800; line-height:1; }
+.pd-pedal__keys{ font-size:var(--fs-xs); font-weight:700; color:var(--c-text-sub); }
+.pd-pedal__next{
+  font-size:var(--fs-xs); font-weight:800;
+  padding:2px var(--sp-2);
+  border-radius:var(--r-pill);
+  background:var(--sn-white);
+  color:var(--c-on-gold);
+  opacity:0;
+}
+
+/* 다음 차례 — 색 + 텍스트(🔆 다음 차례)로 이중 표기 */
+.pd-pedal.is-next{
+  background:var(--g-gold);
+  border-color:var(--sn-gold-dark);
+  box-shadow:var(--sh-gold);
+  color:var(--c-on-gold);
+}
+.pd-pedal.is-next .pd-pedal__mark,
+.pd-pedal.is-next .pd-pedal__keys{ color:var(--c-on-gold); }
+.pd-pedal.is-next .pd-pedal__next{ opacity:1; }
+
+/* 유효 교대 */
+.pd-pedal.is-hit{ transform:scale(.96); background:var(--sn-gold-light); border-color:var(--sn-gold); }
+
+/* 헛돌린 페달 — 150ms 레드 + shake */
+.pd-pedal.is-miss{
+  background:var(--sn-red-light);
+  border-color:var(--sn-red);
+  color:var(--sn-white);
+  animation:pd-shake 150ms var(--ease-out);
+}
+.pd-pedal.is-miss .pd-pedal__mark,
+.pd-pedal.is-miss .pd-pedal__keys{ color:var(--sn-white); }
+
+@keyframes pd-shake{
+  0%,100%{ transform:translateX(0); }
+  25%    { transform:translateX(-7px); }
+  75%    { transform:translateX(7px); }
+}
+
+/* ── 반응형 ── */
+@media (max-width:479px){
+  .pd-pedal{ min-width:0; min-height:140px; padding:var(--sp-2); }
+  .pd-pedal__title{ font-size:var(--fs-xl); }
+  .pd-cadence{ padding:var(--sp-2) var(--sp-3); gap:var(--sp-2); }
+}
+@media (max-height:480px) and (orientation:landscape){
+  .pd-scene{ max-width:380px; margin-inline:auto; }
+  .pd-pedal{ min-height:140px; padding:var(--sp-2); }   /* 접근성 하한 140px 은 가로모드에서도 유지 */
+  .pd-pedal__title{ font-size:var(--fs-xl); }
+  .pd-pedal__mark{ font-size:var(--fs-lg); }
+}

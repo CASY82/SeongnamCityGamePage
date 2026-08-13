@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>판교 드론 배송 · 성남 미니게임 랜드</title>
+<meta name="description" content="판교 상공을 왕복하는 드론에서 세 번 투하해 옥상 착륙 패드 정중앙을 노리는 정밀 조준 미니게임">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/game-shell.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="appHeader"></div>
+
+<main class="game-shell">
+  <div class="game-shell__body">
+
+    <h1 class="game-title">🚁 판교 드론 배송 <small>세 번의 투하 · 패드 정중앙을 노려라</small></h1>
+
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">투하</span>
+        <span class="hud__value num" id="hudDrop">1/3</span>
+      </div>
+      <div class="hud__item hud__item--wide">
+        <span class="hud__label">누적 점수</span>
+        <span class="hud__value num" id="hudScore">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">🎯 정중앙</span>
+        <span class="hud__value num" id="hudBullseye">0회</span>
+      </div>
+      <div class="hud__item" id="hudWindItem">
+        <span class="hud__label">🌬 바람</span>
+        <span class="hud__value" id="hudWind">없음</span>
+      </div>
+    </div>
+
+    <div class="game-stage game-stage--flat" id="stage">
+      <div class="dr-wrap" id="drWrap">
+        <canvas class="dr-canvas" id="drCanvas" width="640" height="560"
+                role="img" aria-label="판교 상공을 왕복하는 드론과 옥상 착륙 패드"></canvas>
+      </div>
+
+      <p class="sr-only" id="drLive" aria-live="polite"></p>
+
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-overlay__mascot" id="startMascot"></div>
+        <h2>판교 드론 배송</h2>
+        <p>드론은 좌우로 왕복합니다. 상자는 <b>0.8초</b> 동안 떨어지므로 <b>미리</b> 던져야 해요. 3라운드 합산 점수로 승부!</p>
+        <button class="btn btn--primary btn--lg" id="startBtn" type="button">게임 시작</button>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn--primary btn--lg btn--block" id="dropBtn" type="button" disabled>투 하</button>
+    </div>
+
+    <p class="game-hint" id="hint">[게임 시작]을 눌러 첫 배송을 시작하세요.</p>
+
+  </div>
+</main>
+
+<script src="../../js/core/util.js"></script>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/audio.js"></script>
+<script src="../../js/core/mascot.js"></script>
+<script src="../../js/core/ui.js"></script>
+<script src="../../js/core/badge.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

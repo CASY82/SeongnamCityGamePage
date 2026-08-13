@@ -11,14 +11,28 @@ SNM.store = (function () {
   var K_PROFILE  = 'snm_v1_profile';
   var K_SETTINGS = 'snm_v1_settings';
 
-  var GAME_IDS = ['roulette', 'pangyo-bug', 'moran-memory', 'tancheon-pipe', 'namhansan-run'];
+  // 정규 게임 5종 + 15초 퀵플레이 6종
+  var GAME_IDS = [
+    'roulette', 'pangyo-bug', 'moran-memory', 'tancheon-pipe', 'namhansan-run',
+    'stopwatch-919', 'sanseong-throw', 'lucky-dice', 'tancheon-pedal', 'pangyo-drone', 'star-count'
+  ];
+
+  /** 15초 안에 끝나는 퀵플레이 게임 ID (허브에서 별도 섹션으로 노출) */
+  var QUICK_IDS = ['stopwatch-919', 'sanseong-throw', 'lucky-dice', 'tancheon-pedal', 'pangyo-drone', 'star-count'];
 
   var GAME_META = {
-    'roulette':      { name: '성남 행운 룰렛',     icon: '🎡', genre: '운/추첨',  stars: 2 },
-    'pangyo-bug':    { name: '판교 버그 잡기',     icon: '🐛', genre: '반응속도', stars: 2 },
-    'moran-memory':  { name: '모란시장 짝 맞추기', icon: '🃏', genre: '기억력',   stars: 2 },
-    'tancheon-pipe': { name: '탄천 물길 잇기',     icon: '🌊', genre: '퍼즐',     stars: 4 },
-    'namhansan-run': { name: '남한산성 성곽 달리기', icon: '🏃', genre: '액션/회피', stars: 5 }
+    'roulette':       { name: '성남 행운 룰렛',     icon: '🎡', genre: '운/추첨',  stars: 2 },
+    'pangyo-bug':     { name: '판교 버그 잡기',     icon: '🐛', genre: '반응속도', stars: 2 },
+    'moran-memory':   { name: '모란시장 짝 맞추기', icon: '🃏', genre: '기억력',   stars: 2 },
+    'tancheon-pipe':  { name: '탄천 물길 잇기',     icon: '🌊', genre: '퍼즐',     stars: 4 },
+    'namhansan-run':  { name: '남한산성 성곽 달리기', icon: '🏃', genre: '액션/회피', stars: 5 },
+
+    'stopwatch-919':  { name: '9.19초 스톱워치',    icon: '⏱️', genre: '정밀 타이밍', stars: 3, quick: true },
+    'sanseong-throw': { name: '남한산성 창 던지기', icon: '🗡️', genre: '파워/각도',   stars: 2, quick: true },
+    'lucky-dice':     { name: '성남 오복 주사위',   icon: '🎲', genre: '운/선택',     stars: 2, quick: true },
+    'tancheon-pedal': { name: '탄천 자전거 질주',   icon: '🚲', genre: '연타',        stars: 1, quick: true },
+    'pangyo-drone':   { name: '판교 드론 배송',     icon: '🚁', genre: '정밀 조준',   stars: 3, quick: true },
+    'star-count':     { name: '성나미 별 세기',     icon: '⭐', genre: '순간 관찰',   stars: 3, quick: true }
   };
 
   var MEM = {};            // localStorage 실패 시 메모리 폴백
@@ -174,6 +188,7 @@ SNM.store = (function () {
 
   return {
     GAME_IDS: GAME_IDS,
+    QUICK_IDS: QUICK_IDS,
     GAME_META: GAME_META,
     getAll: getAll,
     getScores: getScores,
